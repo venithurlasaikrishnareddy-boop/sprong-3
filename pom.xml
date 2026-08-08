@@ -1,168 +1,90 @@
-```xml
 <?xml version="1.0" encoding="UTF-8"?>
 
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.mkyong</groupId>
-
     <artifactId>spring3-mvc-maven-xml-hello-world</artifactId>
-
     <version>3.0-SNAPSHOT</version>
-
     <packaging>war</packaging>
 
     <name>spring3 mvc maven</name>
 
     <properties>
-
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-
         <jdk.version>8</jdk.version>
-
         <spring.version>3.2.13.RELEASE</spring.version>
-
         <jstl.version>1.2</jstl.version>
-
     </properties>
-
-
-    <!-- Dependencies -->
 
     <dependencies>
 
-        <!-- Spring MVC -->
-
         <dependency>
-
             <groupId>org.springframework</groupId>
-
             <artifactId>spring-webmvc</artifactId>
-
             <version>${spring.version}</version>
-
         </dependency>
 
-
-        <!-- JSTL -->
-
         <dependency>
-
             <groupId>javax.servlet</groupId>
-
             <artifactId>jstl</artifactId>
-
             <version>${jstl.version}</version>
-
         </dependency>
 
     </dependencies>
-
-
-    <!-- Build -->
 
     <build>
 
         <plugins>
 
-
-            <!-- Maven Compiler Plugin -->
-
             <plugin>
-
                 <groupId>org.apache.maven.plugins</groupId>
-
                 <artifactId>maven-compiler-plugin</artifactId>
-
                 <version>3.13.0</version>
-
                 <configuration>
-
-                    <source>${jdk.version}</source>
-
-                    <target>${jdk.version}</target>
-
+                    <source>8</source>
+                    <target>8</target>
                 </configuration>
-
             </plugin>
 
-
-            <!-- Maven WAR Plugin -->
-
             <plugin>
-
                 <groupId>org.apache.maven.plugins</groupId>
-
                 <artifactId>maven-war-plugin</artifactId>
-
                 <version>3.4.0</version>
-
                 <configuration>
-
                     <failOnMissingWebXml>false</failOnMissingWebXml>
-
                 </configuration>
-
             </plugin>
 
-
-            <!-- Jetty Maven Plugin -->
-
             <plugin>
-
                 <groupId>org.eclipse.jetty</groupId>
-
                 <artifactId>jetty-maven-plugin</artifactId>
-
                 <version>9.2.11.v20150529</version>
-
                 <configuration>
-
                     <scanIntervalSeconds>10</scanIntervalSeconds>
-
                     <webApp>
-
                         <contextPath>/spring3</contextPath>
-
                     </webApp>
-
                 </configuration>
-
             </plugin>
-
-
-            <!-- Eclipse Maven Plugin -->
 
             <plugin>
-
                 <groupId>org.apache.maven.plugins</groupId>
-
                 <artifactId>maven-eclipse-plugin</artifactId>
-
                 <version>2.10</version>
-
                 <configuration>
-
                     <downloadSources>true</downloadSources>
-
                     <downloadJavadocs>true</downloadJavadocs>
-
                     <wtpversion>2.0</wtpversion>
-
                     <wtpContextName>spring3</wtpContextName>
-
                 </configuration>
-
             </plugin>
-
 
         </plugins>
 
     </build>
 
 </project>
-```
